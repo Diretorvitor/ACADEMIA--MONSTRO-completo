@@ -1,0 +1,24 @@
+<script type="text/Javascript" src="../materialize/js/jquery-3.7.1.min.js"> </script>
+<script type="text/Javascript" src="../materialize/js/materialize.min.js"> </script>
+
+<script type="text/Javascript">
+    $(document).ready(function(){
+        // Inicializar componentes do Materialize
+        $('.tooltipped').tooltip();
+        $('select').formSelect();
+        
+        // Mostrar mensagens de sucesso/erro se existirem
+        <?php if (isset($_SESSION['sucesso'])): ?>
+            M.toast({html: '<?php echo addslashes($_SESSION['sucesso']); ?>', classes: 'green'});
+            <?php unset($_SESSION['sucesso']); ?>
+        <?php endif; ?>
+        
+        <?php if (isset($_SESSION['erro'])): ?>
+            M.toast({html: '<?php echo addslashes($_SESSION['erro']); ?>', classes: 'red'});
+            <?php unset($_SESSION['erro']); ?>
+        <?php endif; ?>
+    });
+</script>
+
+</body>
+</html>
